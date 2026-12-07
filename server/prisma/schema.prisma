@@ -8,63 +8,59 @@ datasource db {
 }
 
 model User {
-  id                 Int       @id @default(autoincrement())
-  name               String
-  email              String    @unique
-  password           String
-  profilePhotoUrl    String?
-  branch             String?
-  college            String?
-  graduationYear     Int?
-  targetCompanies    String[]
-  createdAt          DateTime  @default(now())
-
-  resumes            Resume[]
-  quizAttempts       QuizAttempt[]
-  codingSubmissions  CodingSubmission[]
-  mockTestResults    MockTestResult[]
-  progress           UserProgress?
+  id                Int                @id @default(autoincrement())
+  name              String
+  email             String             @unique
+  password          String
+  branch            String?
+  college           String?
+  graduationYear    Int?
+  targetCompanies   String[]
+  createdAt         DateTime           @default(now())
+  profilePhotoUrl   String?
+  codingSubmissions CodingSubmission[]
+  mockTestResults   MockTestResult[]
+  quizAttempts      QuizAttempt[]
+  resumes           Resume[]
+  progress          UserProgress?
 }
 
 model Resume {
-  id          Int      @id @default(autoincrement())
-  fileUrl     String
-  atsScore    Int?
-  feedback    String?
-  uploadedAt  DateTime @default(now())
-
-  userId      Int
-  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  id         Int      @id @default(autoincrement())
+  fileUrl    String
+  atsScore   Int?
+  feedback   String?
+  uploadedAt DateTime @default(now())
+  userId     Int
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
 }
 
 model Question {
-  id              Int       @id @default(autoincrement())
-  type            String    // aptitude or coding
-  title           String
-  description     String
-  difficulty      String
-  topic           String
-  companyTag      String?
-  options         String[]
-  correctAnswer   String?
-  explanation     String?
-  sampleInput     String?
-  sampleOutput    String?
-  createdAt       DateTime  @default(now())
-
-  testCases       TestCase[]
-  quizAttempts    QuizAttempt[]
-  codingSubs      CodingSubmission[]
-  mockQuestions   MockTestQuestion[]
+  id            Int                @id @default(autoincrement())
+  type          String
+  title         String
+  description   String
+  difficulty    String
+  topic         String
+  companyTag    String?
+  options       String[]
+  correctAnswer String?
+  explanation   String?
+  sampleInput   String?
+  sampleOutput  String?
+  createdAt     DateTime           @default(now())
+  codingSubs    CodingSubmission[]
+  mockQuestions MockTestQuestion[]
+  quizAttempts  QuizAttempt[]
+  testCases     TestCase[]
 }
 
 model TestCase {
-  id              Int      @id @default(autoincrement())
-  input           String
-  expectedOutput  String
-
-  questionId      Int
-  question        Question @relation(fields: [questionId], references: [id], onDelete: Cascade)
+  id             Int      @id @default(autoincrement())
+  input          String
+  expectedOutput String
+  questionId     Int
+  question       Question @relation(fields: [questionId], references: [id], onDelete: Cascade)
 }
 
 model QuizAttempt {
@@ -73,78 +69,68 @@ model QuizAttempt {
   isCorrect      Boolean
   timeTaken      Int
   attemptedAt    DateTime @default(now())
-
   userId         Int
   questionId     Int
-
-  user           User     @relation(fields: [userId], references: [id])
   question       Question @relation(fields: [questionId], references: [id])
+  user           User     @relation(fields: [userId], references: [id])
 }
 
 model CodingSubmission {
   id            Int      @id @default(autoincrement())
   code          String
   language      String
-  status        String   // passed / failed
+  status        String
   executionTime Float?
   submittedAt   DateTime @default(now())
-
   userId        Int
   questionId    Int
-
-  user          User     @relation(fields: [userId], references: [id])
   question      Question @relation(fields: [questionId], references: [id])
+  user          User     @relation(fields: [userId], references: [id])
 }
 
 model MockTest {
-  id          Int      @id @default(autoincrement())
-  title       String
-  duration    Int
-  createdAt   DateTime @default(now())
-
-  questions   MockTestQuestion[]
-  results     MockTestResult[]
+  id        Int                @id @default(autoincrement())
+  title     String
+  duration  Int
+  createdAt DateTime           @default(now())
+  questions MockTestQuestion[]
+  results   MockTestResult[]
 }
 
 model MockTestQuestion {
-  id          Int @id @default(autoincrement())
-
-  testId      Int
-  questionId  Int
-
-  test        MockTest @relation(fields: [testId], references: [id], onDelete: Cascade)
-  question    Question @relation(fields: [questionId], references: [id])
+  id         Int      @id @default(autoincrement())
+  testId     Int
+  questionId Int
+  question   Question @relation(fields: [questionId], references: [id])
+  test       MockTest @relation(fields: [testId], references: [id], onDelete: Cascade)
 }
 
 model MockTestResult {
-  id           Int      @id @default(autoincrement())
-  score        Int
-  rank         Int?
-  completedAt  DateTime @default(now())
-
-  testId       Int
-  userId       Int
-
-  test         MockTest @relation(fields: [testId], references: [id])
-  user         User     @relation(fields: [userId], references: [id])
+  id          Int      @id @default(autoincrement())
+  score       Int
+  rank        Int?
+  completedAt DateTime @default(now())
+  testId      Int
+  userId      Int
+  test        MockTest @relation(fields: [testId], references: [id])
+  user        User     @relation(fields: [userId], references: [id])
 }
 
 model Company {
-  id              Int     @id @default(autoincrement())
-  name            String  @unique
-  aptitudeWeight  Int?
-  codingWeight    Int?
-  description     String?
+  id             Int     @id @default(autoincrement())
+  name           String  @unique
+  aptitudeWeight Int?
+  codingWeight   Int?
+  description    String?
 }
 
 model UserProgress {
-  id                Int      @id @default(autoincrement())
-  aptitudeAccuracy  Float?
-  codingAccuracy    Float?
-  weakTopics        String[]
-  strongTopics      String[]
-  updatedAt         DateTime @updatedAt
-
-  userId            Int      @unique
-  user              User     @relation(fields: [userId], references: [id])
+  id               Int      @id @default(autoincrement())
+  aptitudeAccuracy Float?
+  codingAccuracy   Float?
+  weakTopics       String[]
+  strongTopics     String[]
+  updatedAt        DateTime @updatedAt
+  userId           Int      @unique
+  user             User     @relation(fields: [userId], references: [id])
 }

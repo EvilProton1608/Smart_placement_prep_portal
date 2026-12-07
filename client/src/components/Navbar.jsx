@@ -11,7 +11,7 @@ export default function Navbar({ onMenuClick, sidebarOpen }) {
 
   const handleLogout = () => {
     logout();
-    navigate('/');
+    navigate('/login');
   };
 
   const toggleMobileMenu = () => {
@@ -115,6 +115,14 @@ export default function Navbar({ onMenuClick, sidebarOpen }) {
               </button>
             </div>
           </div>
+          <button
+            type="button"
+            onClick={handleLogout}
+            className="navbar-logout-btn"
+            aria-label="Log out of your account"
+          >
+            Log out
+          </button>
         </div>
       </div>
     </nav>
